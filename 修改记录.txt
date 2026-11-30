@@ -1,7 +1,3 @@
-A007200是普通翻滚动画 可以增加无敌时间 拉长第一行的蓝条往右即可 但是游戏中的闪避动作太多了 TAE里面有太多闪避动作 找不到哪个是对应的
-突然有一个思路 因为动作结束后会暂停动作输入 以使得硬直动画可以播放完成 此时能否缩短这个动作输入耗时以使得玩家提前可以移动或者开启下一个动作？
-可以是可以 但是会有动作不自然的问题
-
 敌人修改
 WINTER LANTERN 日文名字叫HOZUKI 基于这个名字可以在NPCPARAM里面找到256900的这个怪物 对应小渔村的位置
 然后基于它的behaviorVariationId去BEHAVIORPARAM里面找这个前缀的ID 就可以定位到这个怪物的所有行为
@@ -32,20 +28,27 @@ WINTER LANTERN 日文名字叫HOZUKI 基于这个名字可以在NPCPARAM里面�
 BLOOD_VEIL 携带数量 20=>50 transfusionHpRate 恢复量 -40=>-45 即恢复45%的HP
 QUICKSILVER_BULLETS 携带数量 20=>80 sellValue 30=>20
 BLOOD_BULLETS 血子弹 携带数量 5=>20 SPEFFECTPARAM=>[ID 2012] 消耗30%HP 改为消耗100点HP 补充血子弹数量5=>10
+PEBBLE   携带数量20=>99
 ANTIDOTE 携带数量10=>50
 SEDATIVE 携带数量10=>50
 BEAST_BLOOD_PELLET 携带数量10=>50 SPEFFECTPARAM=>[ID 3240]持续时间调整到600秒 
 FIRE_PAPER 携带数量10=>50 SPEFFECTPARAM=>[ID 2200]火纸 EFFECTENDURANCE 60=>600 附加伤害80=>100
 BOLT_PAPER 携带数量10=>50 SPEFFECTPARAM=>[ID 2220]雷纸 EFFECTENDURANCE 60=>600 附加伤害80=>100
 EMPTY_PHANTASM_SHELL bulletConsumeNum 3=>1 SPEFFECTPARAM[2210] 附魔 EFFECTENDURANCE 60=>600 附加伤害80=>100
-
 BONE_MARROW_ASH 携带数量10=>50
 SPEFFECTPARAM[2230]BONE_MARROW_ASH=>EFFECTENDURANCE 60=>300 有5分钟时间可以强化枪 不限制射击次数 140=>10000 改为和火电一样的附魔而非一次性覆盖
 SPEFFECTPARAM[2231]BONE_MARROW_ASH spCategory 140=>0 游戏里面开枪后取消附魔的方式 就是触发这个2231的特效 它的效果是覆盖之前特效 而且因为它自身只有0.1秒持续时间因此就是覆盖+取消
 
-PEBBLE     携带数量20=>99
-MADMAN_KNOWLEDGE   灵视+1=>+2
-GREAT_ONE_WISDOM   灵视+2=>+5
+
+狂人的知识修改
+MADMAN_KNOWLEDGE  SPEFFECTPARAM[2160] heroPointDamage -1=>-2 灵视+1=>+2
+GREAT_ONE_WISDOM  SPEFFECTPARAM[2161] heroPointDamage -2=>-5 灵视+2=>+5
+
+脐带修改
+SPEFFECTPARAM[4685 ~ 4688] heroPointDamage -3=>-10 灵视+3=>+10  三分之一脐带应该要有这个威力
+
+
+猎人道具修改
 OLD_HUNTER_BONE   bulletConsumeNum 4=>1 子弹消耗降低为1  SPEFFECTPARAM=>[ID 1120]=>持续时间调整到600秒
 后续所有猎人道具都要调整一下使用所需属性 最好是全部取消 基础子弹消耗至少是2
 
@@ -178,7 +181,7 @@ isAttributeWep=0 表示武器嵌入属性攻击宝石时，不会忽略现有的
 
 
 BARE_FIST 物攻35 力量补正200 技巧补正200 补正曲线恢复正常 削韧15
-GRATIA_FIST 无限耐久 基础攻击加强 削韧加强 补正加强 +10时 物攻150 削韧80 力量补正120
+GRATIA_FIST 无限耐久 基础攻击加强 削韧加强 补正加强 +10时 物攻150 削韧80 力量补正120  这个放到副手武器里面去
 THREADED_CANE   无限耐久 取消秘法补正 追加到力量技巧补正上 +10时 物攻175 力量补正60 技巧补正125
 SAW_CLEAVER     无限耐久 取消秘法补正 追加到力量技巧补正上 +10时 物攻180 力量补正80 技巧补正75
 HUNTER_AXE      无限耐久 取消秘法补正 追加到力量技巧补正上 +10时 物攻196 力量补正95 技巧补正65
@@ -254,67 +257,60 @@ boundry_inclination_soul 0.02=>0.01 升级所需魂大约减半
 
 
 商店修改
-BLOOD_VEIL   售价改到50
-QUICKSILVER_BULLET 售价改到30
-ANTIDOTE         售价改到50
-SEDATIVE         售价改到50
-FIRE_PAPER       售价改到50
-BOLT_PAPER       售价改到50
-BONE_MARROW_ASH  售价改到50
-RITUAL_BLOOD(1)  售价改到300
-RITUAL_BLOOD(2)  售价改到600
-RITUAL_BLOOD(3)  售价改到1200
-RITUAL_BLOOD(4)  售价改到2400
-RITUAL_BLOOD(5)  售价改到4800
-Tomb_Mold(1)     售价改到250
-Tomb_Mold(2)     售价改到500
-Tomb_Mold(3)     售价改到1000
-Tomb_Mold(4)     售价改到2000
-Tomb_Mold(5)     售价改到4000
-TWIN_BLOOD_STONE_SHARDS  售价改到4000
+BLOOD_VEIL            买入50 卖出40
+QUICKSILVER_BULLET    买入30 卖出20
+ANTIDOTE              买入50 卖出20
+SEDATIVE              买入50 卖出20
+BEAST_BLOOD_PELLET    买入1灵视 卖出20
+FIRE_PAPER            买入100 / 1灵视 卖出50
+BOLT_PAPER            买入100 / 1灵视 卖出50
+BONE_MARROW_ASH       买入100 卖出50
+BLOOD_STONE_SHARD     买入2000 / 1灵视 卖出1000
+TWIN_BLOOD_STONE_SHARDS  买入4000 / 2灵视  卖出2000
+BLOOD_STONE_CHUNK     买入3灵视 卖出3000
+BLOOD_ROCK            买入5灵视 卖出5000
+HUNTER_CHIEF_EMBLEM 10000=>1000 此物品不可卖出
 
-HUNTER_AXE     售价改到10
-SAW_CLEAVER    售价改到10
-THREADED_CANE  售价改到10
-SAW_SPEAR      售价改到10
-RIFLE_SPEAR    售价改到10
-BLADE_OF_MERCY 售价改到10
-KIRKHAMMER     售价改到10 教会石锤 
-STAKE_DRIVER   售价改到10 打桩机
-LUDWIG_HOLY_BLADE 售价改到10 双手大剑
-HOLY_MOONLIGHT_SWORD 售价改到10 月光圣剑
-TONITRUS       售价改到10 电锥
-Reiterpallasch 售价改到10 骑士枪剑
-BEAST_CUTTER   售价改到10
-BEAST_CLAW     售价改到10
-BOOM_HAMMER    售价改到10 爆炸锤
-AMYGDALAN_ARM  售价改到10
-CHIKAGE        售价改到10
-RAKUYO         售价改到10
-GRATIA_FIST    售价改到10
-BEASTHUNTER_SAIF 售价改到10 
-WHIRLIGIG_SAW    售价改到10  旋转锯
-CHURCH_PICK     售价改到10   教会尖锥
-BLOODLETTER     售价改到10
-BURIAL_BLADE    售价改到10
+圣杯仪式相关
+RITUAL_BLOOD_1       buy=300   sell=100    qwcId=>5000 首次击败渴血兽拿到PTHUMERIAN Charlice后购买 NG+会保留此圣杯
+RITUAL_BLOOD_2       buy=600   sell=200    qwcId=>5000
+RITUAL_BLOOD_3       buy=1200  sell=400    qwcId=>5000
+RITUAL_BLOOD_4       buy=2400  sell=800    qwcId=>5000
+RITUAL_BLOOD_5       buy=4800  sell=1600   qwcId=>5000
+TOMB_MOLD_1          buy=300   sell=100    qwcId=>5000
+TOMB_MOLD_2          buy=600   sell=200    qwcId=>5000
+TOMB_MOLD_3          buy=1200  sell=400    qwcId=>5000
+TOMB_MOLD_4          buy=2400  sell=800    qwcId=>5000
+TOMB_MOLD_5          buy=4800  sell=1600   qwcId=>5000
+SAGE_WRIST           buy=1INT  sell=1000   qwcId=>5000
+SAGE_HAIR             buy=2INT  sell=2000   qwcId=>5000
+BLOODSHOT_EYEBALL     buy=1INT  sell=1000   qwcId=>5000
+INFLICTED_ORGAN       buy=1INT  sell=1000   qwcId=>5000
+YELLOW_BACKBONE       buy=2INT  sell=2000   qwcId=>5000
+COLDBLOOD_FLOWER_BUD   buy=1INT  sell=1000   qwcId=>5000
+COLDBLOOD_FLOWER_BULB buy=2INT  sell=2000   qwcId=>5000
+BLOOMING_COLDBLOOD_FLOWER buy=3INT sell=3000 qwcId=>5000
+BASTARD_OF_LORAN      buy=1INT  sell=1000   qwcId=>5000
+PEARL_SLUG           buy=2INT  sell=2000     qwcId=>5000
+RED_JELLY            buy=3INT sell=3000 qwcId=>5000
+LIVING_STRING        buy=6INT sell=6000 qwcId=>5007 首次通关DEFILED PTHUMERU获得GREAT PTHUMERU IHYLL后购买 NG+会保留此圣杯
+ARCANE_HAZE			  只能游戏中掉落或者转换 不可购买 sell=1 不修改
 
-Crowfeather set 售价改到1000 包括BEAK_MASK
-探墓者套装      售价改到1000
-黄金三角头      售价改到1000
-GEHRMAN_SET     售价改到1000
+服装修改 仅限于可以从商店购买到的服装
+YHARNAM_HUNTER_SET        buy=1000 sell=500
+CROWFEATHER_SET           buy=1000 sell=500
+GEHRMAN_HUNTER_SET        buy=1000 sell=500
+TOMB_PROSPECTOR_SET       buy=1000 sell=500
+GOLD_ARDEO                buy=1000 sell=500
+EXECUTIONER_SET                    sell=500
+CAINHURST_SET             buy=1000 sell=500
+HENRYK_HUNTER_SET         buy=1INT sell=500
+GASCOIGNE_SET             buy=1INT sell=500
+ASHEN_HUNTER_SET          buy=1INT sell=500
+BONE_ASH_SET              buy=1INT sell=500   抗性提高到10倍
+MADMAN_SET                buy=1INT sell=500   抗性提高到10倍
+MARIA_HUNTER_SET          buy=1INT sell=500   抗性提高到10倍
 
-
-
-HUNTER_CHIEF_EMBLEM 10000=>1000
-
-
-灵视商店修改
-灰狼套装       每个都改为1灵视
-GASCOIGNE套装  每个都改为1灵视
-MARIA SET      每个都改为1灵视
-Henryk_SET     每个都改为1灵视
-BLOOD_STONE_CHUNK  改为3灵视
-BLOOD_ROCK     改为5灵视
 
 
 
@@ -343,6 +339,127 @@ RANK19  4/1.2
 RANK20  5/1.0
 
 
-防具修改 注意防御力的区别 防御力归一化 比如物理 3个属性应相同 火电秘法应该单算 状态异常也应该单算 按照这个区分一下
-分为万金油类型 专精物理 专精属性防御 专精状态异常等等
+圣杯所需材料 核心修改理念是材料根据层级来 重点材料所需数量降低 其他耗材根据层级走 迷宫加强材料默认都只需要1个
+DEPTH 1
+PTHUMERIAN LABYRINTH = RITUAL_BLOOD_1 * 1
+PTHUMERIAN ROOT LABYRINTH = RITUAL_BLOOD_1 * 1 + TOMB_MOLD_1 * 1
 
+DEPTH 2
+CENTRAL PTHUMERIAN LABYRINTH = RITUAL_BLOOD_2 * 2
+CENTRAL PTHUMERIAN ROOT = RITUAL_BLOOD_2 * 2 + TOMB_MOLD_2 * 2 + [SAGE_WRIST]
+HINTERTOMB = RITUAL_BLOOD_2 * 2 + BLOODSHOT_EYEBALL * 2
+HINTERTOMB ROOT = RITUAL_BLOOD_2 * 2 + TOMB_MOLD_2 * 2 + BLOODSHOT_EYEBALL * 2 + [SAGE_WRIST]
+
+DEPTH 3
+LOWER PTHUMERU = RITUAL_BLOOD_3 * 3
+LOWER PTHUMERU ROOT = RITUAL_BLOOD_3 * 3 + TOMB_MOLD_3 * 3 + [SAGE_WRIST] + [INFLICTED_ORGAN]
+SINISTER LOWER PTHUMERU ROOT 不修改
+LOWER HINTERTOMB = RITUAL_BLOOD_3 * 3 + BLOODSHOT_EYEBALL * 3
+LOWER HINTERTOMB ROOT = RITUAL_BLOOD_3 * 3 + TOMB_MOLD_3 * 3 + BLOODSHOT_EYEBALL * 3 + [SAGE_WRIST] + [INFLICTED_ORGAN]
+SINISTER HINTERTOMB ROOT 不修改
+
+DEPTH 4
+DEFILED PTHUMERU = RITUAL_BLOOD_4 * 4 + BASTARD_OF_LORAN * 4 + ARCANE_HAZE * 8
+CURSED AND DEFILED PTHUMERU ROOT = RITUAL_BLOOD_4 * 4 + TOMB_MOLD_4 * 4 + [SAGE_HAIR] + [INFLICTED_ORGAN] + [BASTARD_OF_LORAN]
+AILING LORAN = RITUAL_BLOOD_4 * 4 + COLDBLOOD_FLOWER_BUD * 4
+AILING LORAN ROOT = RITUAL_BLOOD_4 * 4 + TOMB_MOLD_4 * 4 + COLDBLOOD_FLOWER_BULB * 4 + [SAGE_HAIR] + [INFLICTED_ORGAN]
+
+DEPTH 5
+GREAT PTHUMERU IHYLL = RITUAL_BLOOD_5 * 5 + RED_JELLY * 5 + ARCANE_HAZE * 10 + LIVING_STRING
+PTHUMERU IHYLL ROOT = RITUAL_BLOOD_5 * 5 + TOMB_MOLD_5 * 5 + RED_JELLY * 5 + [SAGE_HAIR] + [YELLOW_BACKBONE] + [BASTARD_OF_LORAN]
+SINISTER PTHUMERU IHYLL ROOT 不修改
+LOWER LORAN = RITUAL_BLOOD_5 * 5 + BLOOMING_COLDBLOOD_FLOWER * 5
+LOWER LORAN ROOT = RITUAL_BLOOD_5 * 5 + TOMB_MOLD_5 * 5 + RED_JELLY * 5 + BLOOMING_COLDBLOOD_FLOWER * 5 + [SAGE_HAIR] + [YELLOW_BACKBONE] + [BASTARD_OF_LORAN]
+SINISTER LOWER LORAN  不修改
+GREAT ISZ = RITUAL_BLOOD_5 * 5 + PEARL_SLUG * 5 + ARCANE_HAZE * 10
+ISZ ROOT = RITUAL_BLOOD_5 * 5 + TOMB_MOLD_5 * 5 + RED_JELLY * 5 + PEARL_SLUG * 5 + [SAGE_HAIR] + [YELLOW_BACKBONE] + [BASTARD_OF_LORAN]
+SINISTER ISZ ROOT 不修改
+
+
+
+人物动作相关
+-- Generic/Base Movesets --
+>a000 - Base Game Moveset (Taunts, Flinching, Running, Walking, Etc.) hi, lo, md
+>a002 - One-Handed (GS/UGS) Moveset
+>a003 - One-Handed (Bare Fists) Moveset
+>a004 - Beast Claws (Non-Runic) Moveset
+>a005 - Alternate One-Handed (GS/UGS) Moveset
+>a021 - Two-Handed (Bare Fists) Moveset
+>a022 - Two-Handed (GS/UGS) Moveset
+>a023 - Two-Handed (Spears/Scythes/Halberds/Polearms) Moveset
+>a025 - Logarius' Wheel Moveset
+>a026 - Blades of Mercy Moveset
+>a027 - Two-Handed (Katanas) Moveset
+>a032 - Kos Parasite (Rune) Dodges
+>a033 - Beast Claws (Rune) Dodges & Moveset
+>a100 - Visceral Reposts & Parried States
+>a101 - More Parried States
+
+-- Weapons --
+>a102 - Hunter Blunderbuss
+>a103 - Hunters' Axe
+>a104 - Rifle Spear
+>a105 - Kirkhammer
+>a106 - Beast Claws (Non-Runic)
+>a107 - Torch &  Hunters Torch (Off-Hand)
+>a108 - Kos Parasite & Bare Fists
+>a109 - Tonitrus
+>a110 - Logarius' Wheel
+>a112 - Saw Cleaver
+>a113 - Blades of Mercy
+>a114 - Chikage
+>a116 - Stake Driver
+>a117 - Hunters Pistol
+>a118 - Cannon
+>a120 - Ludwig's Holy Blade
+>a121 - Burial Blade
+>a122 - Saw Spear
+>a123 - Rosmarinus & Flamesprayer
+>a124 - Reiterpallasch
+>a127 - Threaded Cane
+>a128 - Evelyn
+>a129 - Repeating Pistol
+>a130 - Ludwig's Rifle
+>a131 - Torch & Hunters Torch
+>a140 - Beasthunter Saif
+>a141 - Beast Cutter
+>a142 - Amygdalan Arm
+>a143 - Holy Moonlight Sword (Yea, the actual good one)
+>a144 - Rakuyo
+>a145 - Boom Hammer
+>a146 - Bloodletter
+>a147 - Church Pick
+>a148 - Whirligig Saw
+>a149 - Simon's Bowblade
+>a150 - Gatling Gun
+>a151 - Fist of Gratia
+>a152 - Church Cannon
+>a153 - Piercing Rifle
+>a155 - Beast Claws (Rune)
+>a156 - Kos Parasite (Rune)
+
+-- Generic/Base Movesets (Female) --
+>a200 - Base Game Moveset
+>a202 - One-Handed (GS/UGS) Moveset
+>a203 - One-Handed (Bare Fists) Moveset
+>a205 - Alternate One-Handed (GS/UGS) Moveset
+>a221 - Two-Handed (Bare Fists) Moveset
+>a222 - Two-Handed (GS/UGS) Moveset
+>a223 - Two-Handed (Spears/Scythes/Halberds/Polearms) Moveset
+>a225 - Logarius' Wheel Moveset
+>a226 - Blades of Mercy Moveset
+>a227 - Two-Handed (Katanas) Moveset
+>a233 - Beast Claws (Rune) Dodges & Moveset
+
+-- New Files --
+>c000.BB.anibnd.dcx
+>c000_dlc2.anibnd.dcx
+
+-- Removed Files --
+>a010 - Removed
+>a040 - Removed
+>a050 - Removed
+>a060 - Removed
+>a070 - Removed
+>a080 - Removed
+>Skeleton.hkx - Removed

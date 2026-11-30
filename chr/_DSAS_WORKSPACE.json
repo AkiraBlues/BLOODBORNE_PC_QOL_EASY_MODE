@@ -1,8 +1,8 @@
 {
   "GameDirectory": "E:\\Bloodborne PC Windows\\bb_ps4_game\\dvdroot_ps4",
   "ModEngineDirectory": "",
-  "LoadLooseParams": false,
-  "LoadUnpackedGameFiles": false,
+  "LoadLooseParams": true,
+  "LoadUnpackedGameFiles": true,
   "DisableInterrootDCX": false,
   "WorldViews": [
     {
@@ -16,7 +16,7 @@
       "LockAspectRatioDuringRemo": true,
       "Name": "Default",
       "CameraLocationInWorld": {
-        "Position": "0, 0, 8",
+        "Position": "0, 0.925, 3.4596558",
         "Rotation": {
           "X": 0.0,
           "Y": 0.0,
@@ -44,7 +44,7 @@
         }
       },
       "CameraLocationInWorld_CloserForSound": {
-        "Position": "0, 0, 8",
+        "Position": "0, 0.925, 3.4596558",
         "Rotation": {
           "X": 0.0,
           "Y": 0.0,
@@ -71,12 +71,12 @@
           "M44": 1.0
         }
       },
-      "RootMotionFollow_EnableWrap": false,
-      "RootMotionFollow_EnableWrap_Y": false,
-      "RootMotionFollow_Translation": "0, 0, 0",
-      "RootMotionFollow_Rotation": 0.0,
+      "RootMotionFollow_EnableWrap": true,
+      "RootMotionFollow_EnableWrap_Y": true,
+      "RootMotionFollow_Translation": "0, 0, -0.10367668",
+      "RootMotionFollow_Rotation": -0.0,
       "CameraOrbitOrigin": "0, 0, 0",
-      "CameraOrbitOriginOffset": "0, 0, 0",
+      "CameraOrbitOriginOffset": "0, 0.925, 0",
       "CameraOrbigtDefaultHeightForRootMotion": 0.0,
       "CameraLookDirection": {
         "X": 0.0,
@@ -87,7 +87,7 @@
       "OrbitCamEuler": "0, 0, 0",
       "ScrollSpeedMult_Keyboard": 1.0,
       "ScrollSpeedMult_Mouse": 1.0,
-      "OrbitCamDistanceInput": 8.0,
+      "OrbitCamDistanceInput": 3.355979,
       "ProjectionVerticalFoV": 43.0,
       "ProjectionSkyboxVerticalFov": 70.0,
       "ProjectionNearClipDist": 0.1,
@@ -160,8 +160,8 @@
         "M33": 1.0,
         "M34": 0.0,
         "M41": 0.0,
-        "M42": 0.0,
-        "M43": -8.0,
+        "M42": -0.925,
+        "M43": -3.4596558,
         "M44": 1.0
       },
       "Matrix_View_Skybox": {
@@ -184,13 +184,13 @@
       },
       "DisableAllInput": false,
       "RequestRecenter": false,
-      "FollowingLockon": true,
-      "FollowingLockonDummyPoly": -1,
+      "FollowingLockon": false,
+      "FollowingLockonDummyPoly": 220,
       "AngleSnap": 0.7853982,
       "AngleSnapEnable": false,
       "PivotPrimIsEnabled": false,
-      "OrbitCamCenter_DummyPolyFollowRefPoint": "0, 0, 0",
-      "OrbitCamCenter_DummyPolyFollowRefPoint_Init": "0, 0, 0",
+      "OrbitCamCenter_DummyPolyFollowRefPoint": "0.04430914, 1.0000417, 0.002543822",
+      "OrbitCamCenter_DummyPolyFollowRefPoint_Init": "0, 0.925, 0",
       "OverallMouseSpeedMult": 1.0,
       "CameraTurnSpeedMouse": 1.0,
       "CameraMoveSpeed": 1.0,
@@ -210,7 +210,7 @@
         "M34": 0.0,
         "M41": 0.0,
         "M42": 0.0,
-        "M43": 0.0,
+        "M43": -0.10367668,
         "M44": 1.0
       },
       "RootMotionFollow_Matrix_WrappedIfApplicable": {
@@ -228,10 +228,10 @@
         "M34": 0.0,
         "M41": 0.0,
         "M42": 0.0,
-        "M43": 0.0,
+        "M43": -0.10367668,
         "M44": 1.0
       },
-      "OrbitCamDistance": 8.0,
+      "OrbitCamDistance": 3.355979,
       "ProjectionIsOrthographic": false,
       "ProjectionVerticalFovRatio": 1.0,
       "PivotPrimVisRatio": 0.98000014
